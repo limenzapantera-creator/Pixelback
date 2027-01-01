@@ -87,7 +87,12 @@ func _build_buildings() -> void:
 			var building := Node3D.new()
 			building.position = pos
 			add_child(building)
-			_box(building, Vector3(width, height, depth), Vector3.ZERO, _material(palette[index % palette.size()]))
+			var facade := _box(building, Vector3(width, height, depth), Vector3.ZERO, _material(palette[index % palette.size()]))
+			var facade_shader := load("res://materials/building_facade.gdshader") as Shader
+			var facade_material := ShaderMaterial.new()
+			facade_material.shader = facade_shader
+			facade_material.set_shader_parameter("wall_color", palette[index % palette.size()])
+			facade.material_override = facade_material
 			var building_body := StaticBody3D.new()
 			var building_collision := CollisionShape3D.new()
 			var building_shape := BoxShape3D.new()
