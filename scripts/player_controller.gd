@@ -108,3 +108,21 @@ func _build_touch_ui() -> void:
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.add_theme_color_override("font_color", Color(1, 1, 1, 0.8))
 	layer.add_child(hint)
+
+	var jump_button := Button.new()
+	jump_button.text = "SALTAR"
+	jump_button.anchor_left = 1.0
+	jump_button.anchor_top = 1.0
+	jump_button.anchor_right = 1.0
+	jump_button.anchor_bottom = 1.0
+	jump_button.offset_left = -142
+	jump_button.offset_top = -112
+	jump_button.offset_right = -24
+	jump_button.offset_bottom = -48
+	jump_button.add_theme_font_size_override("font_size", 15)
+	jump_button.pressed.connect(_jump)
+	layer.add_child(jump_button)
+
+func _jump() -> void:
+	if is_on_floor():
+		velocity.y = JUMP_VELOCITY
