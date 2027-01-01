@@ -49,6 +49,14 @@ func _build_environment() -> void:
 
 func _build_ground() -> void:
 	_box(self, Vector3(150, 0.5, 150), Vector3(0, -0.35, 0), _material(Color(0.22, 0.31, 0.25)))
+	var ground_body := StaticBody3D.new()
+	ground_body.position = Vector3(0, -0.35, 0)
+	var ground_shape := CollisionShape3D.new()
+	var ground_box := BoxShape3D.new()
+	ground_box.size = Vector3(150, 0.5, 150)
+	ground_shape.shape = ground_box
+	ground_body.add_child(ground_shape)
+	add_child(ground_body)
 
 func _build_roads() -> void:
 	var road := _material(Color(0.105, 0.12, 0.14))
@@ -80,6 +88,13 @@ func _build_buildings() -> void:
 			building.position = pos
 			add_child(building)
 			_box(building, Vector3(width, height, depth), Vector3.ZERO, _material(palette[index % palette.size()]))
+			var building_body := StaticBody3D.new()
+			var building_collision := CollisionShape3D.new()
+			var building_shape := BoxShape3D.new()
+			building_shape.size = Vector3(width, height, depth)
+			building_collision.shape = building_shape
+			building_body.add_child(building_collision)
+			building.add_child(building_body)
 			for floor in range(floors):
 				for side in [-1.0, 1.0]:
 					_box(building, Vector3(1.0, 1.05, 0.08), Vector3(side * width * 0.24, -height * 0.5 + 1.6 + floor * 2.7, depth * 0.5 + 0.045), window_mat)
